@@ -142,6 +142,30 @@ export const LessonList = ({ moduleId, lessons, onUpdate }: LessonListProps) => 
         };
     }, []);
 
+
+    const handleQuickAdd = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!formData.title.trim()) return;
+
+        try {
+            // Default to VIDEO type for quick add, user can edit later
+            await createLesson(moduleId, {
+                title: formData.title,
+                type: 'VIDEO',
+                content: '',
+                slug: formData.title.toLowerCase().replace(/\s+/g, '-'), // Simple slug generation
+                videoUrl: '',
+                orderIndex: items.length
+            });
+            setFormData({ ...formData, title: '' }); // Clear input
+            onUpdate();
+            toast.success('Lesson created');
+        } catch (error) {
+            console.error('Failed to create lesson', error);
+            toast.error('Failed to create lesson');
+        }
+    };
+
     return (
         <div className="mt-2 space-y-2">
             <DndContext
@@ -176,16 +200,25 @@ export const LessonList = ({ moduleId, lessons, onUpdate }: LessonListProps) => 
                 </SortableContext>
             </DndContext>
 
+            {/* Inline Lesson Creator */}
             <div className="ml-6 mt-2">
-                <Button size="sm" variant="secondary" onClick={() => handleOpenModal()}>
-                    <Plus className="w-3 h-3 mr-1" /> Add Lesson
-                </Button>
+                <form onSubmit={handleQuickAdd} className="flex items-center">
+                    <Plus className="w-4 h-4 text-gray-400 mr-2" />
+                    <input
+                        type="text"
+                        placeholder="Add a new lesson..."
+                        className="flex-1 bg-transparent border-b border-dashed border-gray-300 focus:border-blue-500 focus:ring-0 text-gray-700 placeholder-gray-400 text-sm py-1"
+                        value={formData.title}
+                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    />
+                    <button type="submit" disabled={!formData.title.trim()} className="hidden" /> {/* Submit on Enter */}
+                </form>
             </div>
 
             <Modal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                title={editingLesson ? 'Edit Lesson' : 'Add Lesson'}
+                title="Edit Lesson"
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
@@ -236,7 +269,7 @@ export const LessonList = ({ moduleId, lessons, onUpdate }: LessonListProps) => 
                     )}
 
                     <div className="flex justify-end pt-4">
-                        <Button type="submit">Save Lesson</Button>
+                        <Button type="submit">Save Changes</Button>
                     </div>
                 </form>
             </Modal>

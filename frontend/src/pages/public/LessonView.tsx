@@ -8,6 +8,7 @@ import { Skeleton } from '../../components/common/Skeleton';
 import { useAuth } from '../../context/AuthContext';
 import { markLessonComplete } from '../../api/student';
 import toast from 'react-hot-toast';
+import ReactMarkdown from 'react-markdown';
 
 export const LessonView = () => {
     const { courseId, lessonId } = useParams();
@@ -178,7 +179,7 @@ export const LessonView = () => {
                         <div className="p-8 prose max-w-none">
                             {lesson.content ? (
                                 <div className="whitespace-pre-wrap font-sans text-gray-800 leading-relaxed text-lg">
-                                    {lesson.content}
+                                    <ReactMarkdown>{lesson.content}</ReactMarkdown>
                                 </div>
                             ) : (
                                 lesson.type !== 'VIDEO' && <p className="text-gray-500 italic">No content available for this lesson.</p>

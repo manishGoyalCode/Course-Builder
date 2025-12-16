@@ -12,6 +12,7 @@ import { Signup } from './pages/auth/Signup';
 import { Dashboard } from './pages/student/Dashboard';
 import { CourseList } from './pages/admin/CourseList';
 import { CourseEditor } from './pages/admin/CourseEditor';
+import { AdminDashboard } from './pages/admin/AdminDashboard';
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
         {/* Admin Routes (Protected) */}
         <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
           <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
             <Route path="courses" element={<CourseList />} />
             <Route path="courses/new" element={<CourseEditor />} />
             <Route path="courses/:id/edit" element={<CourseEditor />} />

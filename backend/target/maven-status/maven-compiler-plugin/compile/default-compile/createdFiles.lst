@@ -9,6 +9,7 @@ com/courseplatform/controller/AdminCourseController.class
 com/courseplatform/model/LessonType.class
 com/courseplatform/security/JwtRequestFilter.class
 com/courseplatform/dto/ModuleDTO.class
+com/courseplatform/controller/AdminDashboardController.class
 com/courseplatform/model/Module.class
 com/courseplatform/security/UserDetailsServiceImpl.class
 com/courseplatform/dto/CourseDTO.class

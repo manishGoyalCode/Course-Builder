@@ -120,6 +120,21 @@ export const ModuleList = ({ courseId, modules, onUpdate }: ModuleListProps) => 
         }
     };
 
+    const handleQuickAdd = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!formData.title.trim()) return;
+
+        try {
+            await createModule(courseId, { title: formData.title, orderIndex: items.length });
+            setFormData({ ...formData, title: '' }); // Clear input
+            onUpdate();
+            toast.success('Module created');
+        } catch (error) {
+            console.error('Failed to create module', error);
+            toast.error('Failed to create module');
+        }
+    };
+
     return (
         <div className="space-y-4">
             <DndContext
@@ -164,17 +179,28 @@ export const ModuleList = ({ courseId, modules, onUpdate }: ModuleListProps) => 
                 </SortableContext>
             </DndContext>
 
-            <div className="mt-6">
-                <Button onClick={() => handleOpenModal()} className="w-full">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add New Module
-                </Button>
+            {/* Inline Module Creator */}
+            <div className="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-4 flex items-center">
+                <form onSubmit={handleQuickAdd} className="flex-1 flex items-center">
+                    <Plus className="w-5 h-5 text-gray-400 mr-3" />
+                    <input
+                        type="text"
+                        placeholder="Add a new module..."
+                        className="flex-1 bg-transparent border-none focus:ring-0 text-gray-700 placeholder-gray-400"
+                        value={formData.title}
+                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    />
+                    <Button type="submit" size="sm" disabled={!formData.title.trim()}>
+                        Add Module
+                    </Button>
+                </form>
             </div>
 
+            {/* Modal only for Editing now */}
             <Modal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                title={editingModule ? 'Edit Module' : 'Add Module'}
+                title="Edit Module"
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
@@ -188,7 +214,7 @@ export const ModuleList = ({ courseId, modules, onUpdate }: ModuleListProps) => 
                         />
                     </div>
                     <div className="flex justify-end pt-4">
-                        <Button type="submit">Save Module</Button>
+                        <Button type="submit">Save Changes</Button>
                     </div>
                 </form>
             </Modal>

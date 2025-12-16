@@ -43,11 +43,12 @@ public class AuthController {
         user.setEmail(request.email());
         user.setPassword(passwordEncoder.encode(request.password()));
         user.setName(request.name());
-        user.setRole(Role.USER);
-
-        // First user is Admin
-        if (userRepository.count() == 0) {
+        if (request.role() != null) {
+            user.setRole(request.role());
+        } else if (userRepository.count() == 0) {
             user.setRole(Role.ADMIN);
+        } else {
+            user.setRole(Role.USER);
         }
 
         userRepository.save(user);

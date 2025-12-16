@@ -1,6 +1,12 @@
 import client from './client';
 import type { Course, CourseDetail, Module, Lesson } from '../types';
 
+// Dashboard
+export const getDashboardStats = async () => {
+    const response = await client.get('/admin/dashboard/stats');
+    return response.data;
+};
+
 export const getCourses = async () => {
     const response = await client.get<Course[]>('/admin/courses');
     return response.data;

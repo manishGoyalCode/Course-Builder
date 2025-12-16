@@ -2,6 +2,7 @@
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/CorsConfig.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/SecurityConfig.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminCourseController.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminDashboardController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminLessonController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminModuleController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AuthController.java
@@ -9,6 +10,7 @@
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/StudentController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/AuthResponse.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/CourseDTO.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/DashboardStatsDTO.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/EnrolledCourseDTO.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/LessonDTO.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/LoginRequest.java
