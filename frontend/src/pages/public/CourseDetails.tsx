@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getPublicCourse } from '../../api/public';
 import type { CourseDetail } from '../../types';
 import { PlayCircle, FileText, CheckSquare, Clock } from 'lucide-react';
 import { Button } from '../../components/common/Button';
+import { useAuth } from '../../context/AuthContext';
+import { enrollCourse, getEnrolledCourses } from '../../api/student';
+import toast from 'react-hot-toast';
 
 export const CourseDetails = () => {
     const { id } = useParams();
     const [course, setCourse] = useState<CourseDetail | null>(null);
     const [loading, setLoading] = useState(true);
     const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
+    const [enrolling, setEnrolling] = useState(false);
+    const [isEnrolled, setIsEnrolled] = useState(false);
+    const { user } = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (id) loadCourse(id);
@@ -23,6 +30,47 @@ export const CourseDetails = () => {
             console.error('Failed to load course', error);
         } finally {
             setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        if (user && id) {
+            checkEnrollment();
+        }
+    }, [user, id]);
+
+    const checkEnrollment = async () => {
+        try {
+            const courses = await getEnrolledCourses();
+            if (courses.some(c => c.id === id)) {
+                setIsEnrolled(true);
+            }
+        } catch (error) {
+            console.error('Failed to check enrollment', error);
+        }
+    };
+
+    const handleEnroll = async () => {
+        if (!user) {
+            navigate('/login');
+            return;
+        }
+        if (!id) return;
+
+        setEnrolling(true);
+        try {
+            await enrollCourse(id);
+            toast.success('Enrolled successfully!');
+            navigate('/dashboard');
+        } catch (error: any) {
+            if (error.response && error.response.status === 400) {
+                toast.error('You are already enrolled.');
+                navigate('/dashboard');
+            } else {
+                toast.error('Failed to enroll.');
+            }
+        } finally {
+            setEnrolling(false);
         }
     };
 
@@ -55,7 +103,15 @@ export const CourseDetails = () => {
                             <h1 className="text-4xl font-extrabold text-gray-900 mb-4">{course.title}</h1>
                             <p className="text-lg text-gray-600 mb-8">{course.description}</p>
                             <div className="flex items-center space-x-4">
-                                <Button size="lg">Start Course</Button>
+                                {isEnrolled ? (
+                                    <Link to="/dashboard">
+                                        <Button size="lg">Go to Dashboard</Button>
+                                    </Link>
+                                ) : (
+                                    <Button size="lg" onClick={handleEnroll} disabled={enrolling}>
+                                        {enrolling ? 'Enrolling...' : 'Enroll Now'}
+                                    </Button>
+                                )}
                                 <div className="flex items-center text-gray-500 text-sm">
                                     <Clock className="w-5 h-5 mr-2" />
                                     <span>Self-paced</span>

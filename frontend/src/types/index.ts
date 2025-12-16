@@ -2,8 +2,9 @@ export interface Course {
     id: string;
     title: string;
     description: string;
-    imageUrl: string;
+    imageUrl?: string;
     published: boolean;
+    moduleCount?: number;
 }
 
 export interface Module {

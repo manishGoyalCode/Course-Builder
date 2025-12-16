@@ -1,10 +1,11 @@
 com/courseplatform/repository/CourseRepository.class
 com/courseplatform/config/CorsConfig.class
 com/courseplatform/repository/LessonRepository.class
-com/courseplatform/model/Lesson.class
 com/courseplatform/model/LessonType.class
-com/courseplatform/CoursePlatformApplication.class
-com/courseplatform/repository/ModuleRepository.class
 com/courseplatform/model/Module.class
 com/courseplatform/dto/CourseDTO.class
 com/courseplatform/model/Course.class
+com/courseplatform/model/Enrollment.class
+com/courseplatform/model/Lesson.class
+com/courseplatform/CoursePlatformApplication.class
+com/courseplatform/repository/ModuleRepository.class

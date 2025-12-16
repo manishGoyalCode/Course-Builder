@@ -1,8 +1,10 @@
 import { Link, Outlet } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, LogOut } from 'lucide-react';
 import { Button } from '../common/Button';
+import { useAuth } from '../../context/AuthContext';
 
 export const PublicLayout = () => {
+    const { user, logout } = useAuth();
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col">
             <header className="bg-white shadow-sm sticky top-0 z-10">
@@ -14,9 +16,31 @@ export const PublicLayout = () => {
                         <span className="text-xl font-bold text-gray-900">LearnHub</span>
                     </Link>
                     <div className="flex items-center space-x-4">
-                        <Link to="/admin">
-                            <Button variant="secondary" size="sm">Admin Panel</Button>
-                        </Link>
+                        {user ? (
+                            <>
+                                <Link to="/dashboard">
+                                    <Button variant="secondary" size="sm">My Learning</Button>
+                                </Link>
+                                {user.role === 'ADMIN' && (
+                                    <Link to="/admin">
+                                        <Button variant="secondary" size="sm">Admin Panel</Button>
+                                    </Link>
+                                )}
+                                <Button variant="secondary" size="sm" onClick={logout} className="text-gray-500 hover:text-gray-700">
+                                    <LogOut className="w-4 h-4 mr-2" />
+                                    Logout
+                                </Button>
+                            </>
+                        ) : (
+                            <>
+                                <Link to="/login">
+                                    <Button variant="secondary" size="sm">Log in</Button>
+                                </Link>
+                                <Link to="/signup">
+                                    <Button size="sm">Sign up</Button>
+                                </Link>
+                            </>
+                        )}
                     </div>
                 </div>
             </header>

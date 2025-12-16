@@ -66,7 +66,8 @@ public class AdminCourseController {
                 course.getTitle(),
                 course.getDescription(),
                 course.getImageUrl(),
-                course.isPublished());
+                course.isPublished(),
+                course.getModules() != null ? course.getModules().size() : 0);
     }
 
     private void updateCourseFromDTO(Course course, CourseDTO dto) {

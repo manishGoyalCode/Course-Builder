@@ -23,52 +23,52 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class AdminApiTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+        @Autowired
+        private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+        @Autowired
+        private ObjectMapper objectMapper;
 
-    @Test
-    void testFullCourseLifecycle() throws Exception {
-        // 1. Create Course
-        CourseDTO courseDTO = new CourseDTO(null, "New Course", "Desc", "url", true);
-        MvcResult courseResult = mockMvc.perform(post("/api/admin/courses")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(courseDTO)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").exists())
-                .andReturn();
+        @Test
+        void testFullCourseLifecycle() throws Exception {
+                // 1. Create Course
+                CourseDTO courseDTO = new CourseDTO(null, "New Course", "Desc", "url", true, 0);
+                MvcResult courseResult = mockMvc.perform(post("/api/admin/courses")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(courseDTO)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.id").exists())
+                                .andReturn();
 
-        CourseDTO createdCourse = objectMapper.readValue(courseResult.getResponse().getContentAsString(),
-                CourseDTO.class);
-        UUID courseId = createdCourse.id();
+                CourseDTO createdCourse = objectMapper.readValue(courseResult.getResponse().getContentAsString(),
+                                CourseDTO.class);
+                UUID courseId = createdCourse.id();
 
-        // 2. Create Module
-        ModuleDTO moduleDTO = new ModuleDTO(null, "Module 1", 1);
-        MvcResult moduleResult = mockMvc.perform(post("/api/admin/courses/" + courseId + "/modules")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(moduleDTO)))
-                .andExpect(status().isOk())
-                .andReturn();
+                // 2. Create Module
+                ModuleDTO moduleDTO = new ModuleDTO(null, "Module 1", 1);
+                MvcResult moduleResult = mockMvc.perform(post("/api/admin/courses/" + courseId + "/modules")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(moduleDTO)))
+                                .andExpect(status().isOk())
+                                .andReturn();
 
-        // Simple extraction of Module ID (assuming direct serialization of entity)
-        String moduleResp = moduleResult.getResponse().getContentAsString();
-        String moduleIdStr = objectMapper.readTree(moduleResp).get("id").asText();
-        UUID moduleId = UUID.fromString(moduleIdStr);
+                // Simple extraction of Module ID (assuming direct serialization of entity)
+                String moduleResp = moduleResult.getResponse().getContentAsString();
+                String moduleIdStr = objectMapper.readTree(moduleResp).get("id").asText();
+                UUID moduleId = UUID.fromString(moduleIdStr);
 
-        // 3. Create Lesson
-        LessonDTO lessonDTO = new LessonDTO(null, "Lesson 1", "l1", "Content", "vid", 1, LessonType.VIDEO);
-        mockMvc.perform(post("/api/admin/modules/" + moduleId + "/lessons")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(lessonDTO)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Lesson 1"));
+                // 3. Create Lesson
+                LessonDTO lessonDTO = new LessonDTO(null, "Lesson 1", "l1", "Content", "vid", 1, LessonType.VIDEO);
+                mockMvc.perform(post("/api/admin/modules/" + moduleId + "/lessons")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(lessonDTO)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.title").value("Lesson 1"));
 
-        // 4. Verify Course List
-        mockMvc.perform(get("/api/admin/courses"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isArray())
-                .andExpect(jsonPath("$[0].title").value("New Course"));
-    }
+                // 4. Verify Course List
+                mockMvc.perform(get("/api/admin/courses"))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$").isArray())
+                                .andExpect(jsonPath("$[0].title").value("New Course"));
+        }
 }

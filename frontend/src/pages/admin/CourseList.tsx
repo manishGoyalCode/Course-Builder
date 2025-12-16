@@ -74,7 +74,7 @@ export const CourseList = () => {
                                     </span>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <Link to={`/admin/courses/${course.id}`} className="text-indigo-600 hover:text-indigo-900 mr-4 inline-flex items-center">
+                                    <Link to={`/admin/courses/${course.id}/edit`} className="text-indigo-600 hover:text-indigo-900 mr-4 inline-flex items-center">
                                         <Edit className="w-4 h-4 mr-1" /> Edit
                                     </Link>
                                     <button onClick={() => handleDelete(course.id)} className="text-red-600 hover:text-red-900 inline-flex items-center">

@@ -1,37 +1,50 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AdminLayout } from './components/layout/AdminLayout';
+import { Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from './context/AuthContext';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { PublicLayout } from './components/layout/PublicLayout';
-import { CourseList } from './pages/admin/CourseList';
-import { CourseEditor } from './pages/admin/CourseEditor';
+import { AdminLayout } from './components/layout/AdminLayout';
 import { Home } from './pages/public/Home';
 import { CourseDetails } from './pages/public/CourseDetails';
 import { LessonView } from './pages/public/LessonView';
-
-import { Toaster } from 'react-hot-toast';
+import { Login } from './pages/auth/Login';
+import { Signup } from './pages/auth/Signup';
+import { Dashboard } from './pages/student/Dashboard';
+import { CourseList } from './pages/admin/CourseList';
+import { CourseEditor } from './pages/admin/CourseEditor';
 
 function App() {
   return (
-    <Router>
+    <AuthProvider>
       <Toaster position="top-right" />
-      <div className="min-h-screen bg-gray-50">
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<PublicLayout />}>
-            <Route index element={<Home />} />
-            <Route path="courses/:id" element={<CourseDetails />} />
-            <Route path="courses/:courseId/lessons/:lessonId" element={<LessonView />} />
-          </Route>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
-          {/* Admin Routes */}
+        <Route path="/" element={<PublicLayout />}>
+          <Route index element={<Home />} />
+          <Route path="courses/:id" element={<CourseDetails />} />
+          <Route path="courses/:courseId/lessons/:lessonId" element={<LessonView />} />
+        </Route>
+
+        {/* Student Routes (Protected) */}
+        <Route element={<ProtectedRoute allowedRoles={['USER', 'ADMIN']} />}>
+          <Route element={<PublicLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+          </Route>
+        </Route>
+
+        {/* Admin Routes (Protected) */}
+        <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="/admin/courses" replace />} />
             <Route path="courses" element={<CourseList />} />
             <Route path="courses/new" element={<CourseEditor />} />
-            <Route path="courses/:id" element={<CourseEditor />} />
+            <Route path="courses/:id/edit" element={<CourseEditor />} />
           </Route>
-        </Routes>
-      </div>
-    </Router>
+        </Route>
+      </Routes>
+    </AuthProvider>
   );
 }
 

@@ -34,7 +34,7 @@ export const CourseEditor = () => {
             setFormData({
                 title: data.title,
                 description: data.description,
-                imageUrl: data.imageUrl,
+                imageUrl: data.imageUrl || '',
                 published: data.published,
             });
         } catch (error) {

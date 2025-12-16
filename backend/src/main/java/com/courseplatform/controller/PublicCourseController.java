@@ -56,6 +56,7 @@ public class PublicCourseController {
                 course.getTitle(),
                 course.getDescription(),
                 course.getImageUrl(),
-                course.isPublished());
+                course.isPublished(),
+                course.getModules() != null ? course.getModules().size() : 0);
     }
 }

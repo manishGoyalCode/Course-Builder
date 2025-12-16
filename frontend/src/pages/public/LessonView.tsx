@@ -5,6 +5,9 @@ import type { Lesson, CourseDetail } from '../../types';
 import { ArrowLeft, PlayCircle, FileText, CheckSquare, ChevronDown, ChevronRight, Menu } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { Skeleton } from '../../components/common/Skeleton';
+import { useAuth } from '../../context/AuthContext';
+import { markLessonComplete } from '../../api/student';
+import toast from 'react-hot-toast';
 
 export const LessonView = () => {
     const { courseId, lessonId } = useParams();
@@ -15,6 +18,8 @@ export const LessonView = () => {
     const [loading, setLoading] = useState(true);
     const [sidebarOpen, setSidebarOpen] = useState(true); // For mobile toggle
     const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
+    const { user } = useAuth();
+    const [completing, setCompleting] = useState(false);
 
     useEffect(() => {
         if (courseId && lessonId) {
@@ -151,6 +156,24 @@ export const LessonView = () => {
                                 />
                             </div>
                         )}
+
+                        {/* Mark Complete Button (Sticky or Top) */}
+                        <div className="p-4 border-b border-gray-100 flex justify-end">
+                            <Button onClick={async () => {
+                                if (!user) return;
+                                setCompleting(true);
+                                try {
+                                    if (lessonId) await markLessonComplete(lessonId);
+                                    toast.success('Lesson completed!');
+                                } catch (e) {
+                                    toast.error('Failed to mark complete');
+                                } finally {
+                                    setCompleting(false);
+                                }
+                            }} disabled={completing}>
+                                {completing ? 'Saving...' : 'Mark as Complete'}
+                            </Button>
+                        </div>
 
                         <div className="p-8 prose max-w-none">
                             {lesson.content ? (
