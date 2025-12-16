@@ -5,6 +5,9 @@ export interface Course {
     imageUrl?: string;
     published: boolean;
     moduleCount?: number;
+    progressPercentage?: number;
+    completedLessons?: number;
+    totalLessons?: number;
 }
 
 export interface Module {

@@ -41,12 +41,20 @@ export const CourseDetails = () => {
 
     const checkEnrollment = async () => {
         try {
+            console.log("Checking enrollment for course:", id);
             const courses = await getEnrolledCourses();
-            if (courses.some(c => c.id === id)) {
+            console.log("Enrolled courses:", courses);
+            const matches = courses.some(c => c.id === id);
+            console.log("Is enrolled?", matches);
+            if (matches) {
                 setIsEnrolled(true);
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error('Failed to check enrollment', error);
+            if (error.response) {
+                console.error('Error status:', error.response.status);
+                console.error('Error data:', error.response.data);
+            }
         }
     };
 

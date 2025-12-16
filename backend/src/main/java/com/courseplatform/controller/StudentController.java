@@ -56,15 +56,42 @@ public class StudentController {
     }
 
     @GetMapping("/dashboard")
-    public ResponseEntity<List<CourseDTO>> getDashboard() {
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+    public ResponseEntity<List<com.courseplatform.dto.EnrolledCourseDTO>> getDashboard() {
         User user = getCurrentUser();
         List<Enrollment> enrollments = enrollmentRepository.findByUser(user);
 
-        List<CourseDTO> courses = enrollments.stream()
+        List<com.courseplatform.dto.EnrolledCourseDTO> courses = enrollments.stream()
                 .map(enrollment -> {
                     Course c = enrollment.getCourse();
-                    return new CourseDTO(c.getId(), c.getTitle(), c.getDescription(), c.getImageUrl(), c.isPublished(),
-                            c.getModules().size()); // Simplified DTO usage
+
+                    // Calculate progress
+                    List<UUID> completedLessonIds = progressRepository
+                            .findByUserAndLesson_Module_Course_Id(user, c.getId())
+                            .stream()
+                            .filter(Progress::isCompleted)
+                            .map(p -> p.getLesson().getId())
+                            .collect(Collectors.toList());
+
+                    int completedLessons = completedLessonIds.size();
+
+                    int totalLessons = c.getModules().stream()
+                            .mapToInt(m -> m.getLessons().size())
+                            .sum();
+
+                    int progressPercentage = totalLessons > 0 ? (int) ((double) completedLessons / totalLessons * 100)
+                            : 0;
+
+                    return new com.courseplatform.dto.EnrolledCourseDTO(
+                            c.getId(),
+                            c.getTitle(),
+                            c.getDescription(),
+                            c.getImageUrl(),
+                            c.isPublished(),
+                            c.getModules().size(),
+                            progressPercentage,
+                            completedLessons,
+                            totalLessons);
                 })
                 .collect(Collectors.toList());
 

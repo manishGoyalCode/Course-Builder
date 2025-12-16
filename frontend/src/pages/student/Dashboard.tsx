@@ -57,6 +57,18 @@ export const Dashboard = () => {
                                     {course.title}
                                 </h3>
                                 <p className="mt-2 text-sm text-gray-600 line-clamp-2">{course.description}</p>
+                                <div className="mt-4">
+                                    <div className="flex justify-between text-xs text-gray-500 mb-1">
+                                        <span>{course.progressPercentage || 0}% Complete</span>
+                                        <span>{course.completedLessons || 0}/{course.totalLessons || 0} Lessons</span>
+                                    </div>
+                                    <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div
+                                            className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                                            style={{ width: `${course.progressPercentage || 0}%` }}
+                                        ></div>
+                                    </div>
+                                </div>
                                 <div className="mt-4 flex items-center text-sm text-gray-500">
                                     <div className="flex items-center">
                                         <BookOpen className="w-4 h-4 mr-1" />

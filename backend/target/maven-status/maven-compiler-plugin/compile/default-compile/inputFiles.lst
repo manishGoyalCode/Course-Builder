@@ -9,6 +9,7 @@
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/StudentController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/AuthResponse.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/CourseDTO.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/EnrolledCourseDTO.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/LessonDTO.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/LoginRequest.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/ModuleDTO.java
