@@ -29,7 +29,8 @@ export function SortableItem({ id, children }: SortableItemProps) {
             <div
                 {...attributes}
                 {...listeners}
-                className="mr-2 pt-5 cursor-grab text-gray-400 hover:text-gray-600 active:cursor-grabbing outline-none"
+                className="mr-2 flex items-center justify-center cursor-grab text-gray-300 hover:text-gray-600 active:cursor-grabbing outline-none transition-colors"
+                title="Drag to reorder"
             >
                 <GripVertical className="w-5 h-5" />
             </div>

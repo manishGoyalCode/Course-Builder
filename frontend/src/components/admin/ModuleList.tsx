@@ -18,9 +18,11 @@ interface ModuleListProps {
     courseId: string;
     modules: ModuleWithLessons[];
     onUpdate: () => void;
+    selectedLessonId?: string | null;
+    onSelectLesson?: (id: string) => void;
 }
 
-export const ModuleList = ({ courseId, modules, onUpdate }: ModuleListProps) => {
+export const ModuleList = ({ courseId, modules, onUpdate, selectedLessonId, onSelectLesson }: ModuleListProps) => {
     const [items, setItems] = useState(modules);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingModule, setEditingModule] = useState<Module | null>(null);
@@ -149,27 +151,33 @@ export const ModuleList = ({ courseId, modules, onUpdate }: ModuleListProps) => 
                     <div className="space-y-4">
                         {items.map((module) => (
                             <SortableItem key={module.id} id={module.id}>
-                                <div className="bg-white border border-gray-200 rounded-lg p-4">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center space-x-3">
-                                            <button onClick={() => toggleExpand(module.id)} className="text-gray-500 hover:text-gray-700">
+                                <div className="bg-gray-50/50 border border-gray-100 rounded-lg overflow-hidden group">
+                                    <div className="flex items-center justify-between p-3 bg-white border-b border-gray-100">
+                                        <div className="flex items-center space-x-2">
+                                            <button onClick={() => toggleExpand(module.id)} className="text-gray-400 hover:text-gray-700 transition-colors">
                                                 {expandedModules.has(module.id) ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
                                             </button>
-                                            <h3 className="text-lg font-medium text-gray-900">{module.title}</h3>
+                                            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">{module.title}</h3>
                                         </div>
-                                        <div className="flex items-center space-x-2">
-                                            <button onClick={() => handleOpenModal(module)} className="p-1 text-gray-500 hover:text-blue-600">
-                                                <Edit className="w-4 h-4" />
+                                        <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button onClick={() => handleOpenModal(module)} className="p-1.5 text-gray-400 hover:text-blue-600 rounded">
+                                                <Edit className="w-3.5 h-3.5" />
                                             </button>
-                                            <button onClick={() => handleDelete(module.id)} className="p-1 text-gray-500 hover:text-red-600">
-                                                <Trash2 className="w-4 h-4" />
+                                            <button onClick={() => handleDelete(module.id)} className="p-1.5 text-gray-400 hover:text-red-600 rounded">
+                                                <Trash2 className="w-3.5 h-3.5" />
                                             </button>
                                         </div>
                                     </div>
 
                                     {expandedModules.has(module.id) && (
-                                        <div className="mt-4 border-t pt-4 pl-8">
-                                            <LessonList moduleId={module.id} lessons={module.lessons} onUpdate={onUpdate} />
+                                        <div className="p-2 pl-4">
+                                            <LessonList
+                                                moduleId={module.id}
+                                                lessons={module.lessons}
+                                                onUpdate={onUpdate}
+                                                selectedLessonId={selectedLessonId}
+                                                onSelectLesson={onSelectLesson}
+                                            />
                                         </div>
                                     )}
                                 </div>

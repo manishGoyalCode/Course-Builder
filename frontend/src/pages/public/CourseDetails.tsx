@@ -104,36 +104,44 @@ export const CourseDetails = () => {
     return (
         <div className="min-h-screen bg-gray-50 pb-20">
             {/* Header */}
-            <div className="bg-white border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div className="bg-slate-900 border-b border-slate-800 text-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
                     <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <h1 className="text-4xl font-extrabold text-gray-900 mb-4">{course.title}</h1>
-                            <p className="text-lg text-gray-600 mb-8">{course.description}</p>
-                            <div className="flex items-center space-x-4">
+                        <div className="order-2 md:order-1">
+                            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 text-white">{course.title}</h1>
+                            <p className="text-lg text-slate-300 mb-8 leading-relaxed">{course.description}</p>
+                            <div className="flex flex-col sm:flex-row gap-4">
                                 {isEnrolled ? (
-                                    <Link to="/dashboard">
-                                        <Button size="lg">Go to Dashboard</Button>
+                                    <Link to={
+                                        course.modules.length > 0 && course.modules[0].lessons.length > 0
+                                            ? `/courses/${course.id}/lessons/${course.modules.sort((a, b) => a.orderIndex - b.orderIndex)[0].lessons.sort((a, b) => a.orderIndex - b.orderIndex)[0].id}`
+                                            : `/courses/${course.id}`
+                                    }>
+                                        <Button size="lg" className="bg-green-500 hover:bg-green-600 border-none text-white w-full sm:w-auto">
+                                            Go to Classroom
+                                        </Button>
                                     </Link>
                                 ) : (
-                                    <Button size="lg" onClick={handleEnroll} disabled={enrolling}>
+                                    <Button size="lg" onClick={handleEnroll} disabled={enrolling} className="bg-blue-600 hover:bg-blue-500 border-none w-full sm:w-auto">
                                         {enrolling ? 'Enrolling...' : 'Enroll Now'}
                                     </Button>
                                 )}
-                                <div className="flex items-center text-gray-500 text-sm">
+                                <div className="flex items-center justify-center sm:justify-start text-slate-400 text-sm px-4">
                                     <Clock className="w-5 h-5 mr-2" />
                                     <span>Self-paced</span>
                                 </div>
                             </div>
                         </div>
-                        <div className="aspect-video bg-gray-100 rounded-xl overflow-hidden shadow-lg">
-                            {course.imageUrl ? (
-                                <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover" />
-                            ) : (
-                                <div className="w-full h-full flex items-center justify-center">
-                                    <PlayCircle className="w-20 h-20 text-gray-300" />
-                                </div>
-                            )}
+                        <div className="order-1 md:order-2">
+                            <div className="aspect-video bg-slate-800 rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/10 transform md:rotate-1 hover:rotate-0 transition-transform duration-500">
+                                {course.imageUrl ? (
+                                    <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover" />
+                                ) : (
+                                    <div className="w-full h-full flex items-center justify-center">
+                                        <PlayCircle className="w-20 h-20 text-slate-600" />
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>

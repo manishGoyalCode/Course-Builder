@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { markLessonComplete } from '../../api/student';
 import toast from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
+import confetti from 'canvas-confetti';
 
 export const LessonView = () => {
     const { courseId, lessonId } = useParams();
@@ -166,39 +167,77 @@ export const LessonView = () => {
                                 try {
                                     if (lessonId) await markLessonComplete(lessonId);
                                     toast.success('Lesson completed!');
+                                    // Trigger confetti
+                                    confetti({
+                                        particleCount: 100,
+                                        spread: 70,
+                                        origin: { y: 0.6 }
+                                    });
                                 } catch (e) {
                                     toast.error('Failed to mark complete');
                                 } finally {
                                     setCompleting(false);
                                 }
-                            }} disabled={completing}>
+                            }} disabled={completing}
+                                className={completing ? 'opacity-50' : 'bg-green-600 hover:bg-green-700 text-white border-none'}>
                                 {completing ? 'Saving...' : 'Mark as Complete'}
                             </Button>
                         </div>
 
-                        <div className="p-8 prose max-w-none">
+                        <div className="p-8 md:p-10 prose prose-lg prose-slate max-w-none prose-headings:font-extrabold prose-a:text-blue-600">
                             {lesson.content ? (
-                                <div className="whitespace-pre-wrap font-sans text-gray-800 leading-relaxed text-lg">
-                                    <ReactMarkdown>{lesson.content}</ReactMarkdown>
-                                </div>
+                                <ReactMarkdown>{lesson.content}</ReactMarkdown>
                             ) : (
                                 lesson.type !== 'VIDEO' && <p className="text-gray-500 italic">No content available for this lesson.</p>
                             )}
                         </div>
                     </div>
 
-                    {/* Simple Navigation Footer */}
+                    {/* Navigation Footer */}
                     <div className="mt-8 flex justify-between">
-                        <Button variant="secondary" onClick={() => {
-                            // Logic to find prev lesson
-                            // Implementing "Prev" requires finding the index in the flattened list.
-                            // For MVP, we'll skip complex prev/next logic for now or implement briefly if easy.
-                        }} disabled>
+                        <Button
+                            variant="secondary"
+                            onClick={() => {
+                                if (!course || !lessonId) return;
+                                // Flatten all lessons
+                                const allLessons = course.modules
+                                    .sort((a, b) => a.orderIndex - b.orderIndex)
+                                    .flatMap(m => m.lessons.sort((a, b) => a.orderIndex - b.orderIndex));
+                                const currentIndex = allLessons.findIndex(l => l.id === lessonId);
+                                if (currentIndex > 0) {
+                                    navigate(`/courses/${courseId}/lessons/${allLessons[currentIndex - 1].id}`);
+                                }
+                            }}
+                            disabled={!course || !lessonId || (() => {
+                                const allLessons = course.modules
+                                    .sort((a, b) => a.orderIndex - b.orderIndex)
+                                    .flatMap(m => m.lessons.sort((a, b) => a.orderIndex - b.orderIndex));
+                                const currentIndex = allLessons.findIndex(l => l.id === lessonId);
+                                return currentIndex <= 0;
+                            })()}
+                        >
                             Previous Lesson
                         </Button>
-                        <Button onClick={() => {
-                            // Logic to find next lesson
-                        }} disabled>
+                        <Button
+                            onClick={() => {
+                                if (!course || !lessonId) return;
+                                // Flatten all lessons
+                                const allLessons = course.modules
+                                    .sort((a, b) => a.orderIndex - b.orderIndex)
+                                    .flatMap(m => m.lessons.sort((a, b) => a.orderIndex - b.orderIndex));
+                                const currentIndex = allLessons.findIndex(l => l.id === lessonId);
+                                if (currentIndex >= 0 && currentIndex < allLessons.length - 1) {
+                                    navigate(`/courses/${courseId}/lessons/${allLessons[currentIndex + 1].id}`);
+                                }
+                            }}
+                            disabled={!course || !lessonId || (() => {
+                                const allLessons = course.modules
+                                    .sort((a, b) => a.orderIndex - b.orderIndex)
+                                    .flatMap(m => m.lessons.sort((a, b) => a.orderIndex - b.orderIndex));
+                                const currentIndex = allLessons.findIndex(l => l.id === lessonId);
+                                return currentIndex < 0 || currentIndex >= allLessons.length - 1;
+                            })()}
+                        >
                             Next Lesson
                         </Button>
                     </div>

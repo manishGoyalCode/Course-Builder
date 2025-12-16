@@ -15,9 +15,11 @@ interface LessonListProps {
     moduleId: string;
     lessons: Lesson[];
     onUpdate: () => void;
+    selectedLessonId?: string | null;
+    onSelectLesson?: (id: string) => void;
 }
 
-export const LessonList = ({ moduleId, lessons, onUpdate }: LessonListProps) => {
+export const LessonList = ({ moduleId, lessons, onUpdate, selectedLessonId, onSelectLesson }: LessonListProps) => {
     const [items, setItems] = useState(lessons);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingLesson, setEditingLesson] = useState<Lesson | null>(null);
@@ -180,17 +182,29 @@ export const LessonList = ({ moduleId, lessons, onUpdate }: LessonListProps) => 
                     <div className="space-y-2">
                         {items.map((lesson) => (
                             <SortableItem key={lesson.id} id={lesson.id}>
-                                <div className="flex items-center justify-between bg-gray-50 p-2 rounded ml-6 border border-gray-200">
-                                    <div className="flex items-center space-x-3">
-                                        {getIcon(lesson.type)}
-                                        <span className="text-sm text-gray-700">{lesson.title}</span>
+                                <div
+                                    className={`flex items-center justify-between py-2 px-3 rounded-md cursor-pointer group transition-all duration-200 ${selectedLessonId === lesson.id
+                                            ? 'bg-blue-50 text-blue-900 shadow-sm border-l-4 border-blue-600'
+                                            : 'text-gray-600 hover:bg-gray-100 border-l-4 border-transparent hover:text-gray-900'
+                                        }`}
+                                    onClick={() => onSelectLesson ? onSelectLesson(lesson.id) : handleOpenModal(lesson)}
+                                >
+                                    <div className="flex items-center space-x-3 overflow-hidden">
+                                        <div className={`flex-shrink-0 ${selectedLessonId === lesson.id ? 'text-blue-600' : 'text-gray-400'}`}>
+                                            {getIcon(lesson.type)}
+                                        </div>
+                                        <span className={`text-sm truncate font-medium ${selectedLessonId === lesson.id ? 'text-blue-700' : 'text-gray-700'}`}>
+                                            {lesson.title}
+                                        </span>
                                     </div>
-                                    <div className="flex items-center space-x-2">
-                                        <button onClick={() => handleOpenModal(lesson)} className="p-1 text-gray-500 hover:text-blue-600">
-                                            <Edit className="w-3 h-3" />
-                                        </button>
-                                        <button onClick={() => handleDelete(lesson.id)} className="p-1 text-gray-500 hover:text-red-600">
-                                            <Trash2 className="w-3 h-3" />
+                                    <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        {!onSelectLesson && (
+                                            <button onClick={(e) => { e.stopPropagation(); handleOpenModal(lesson); }} className="p-1 text-gray-400 hover:text-blue-600 rounded">
+                                                <Edit className="w-3.5 h-3.5" />
+                                            </button>
+                                        )}
+                                        <button onClick={(e) => { e.stopPropagation(); handleDelete(lesson.id); }} className="p-1 text-gray-400 hover:text-red-600 rounded">
+                                            <Trash2 className="w-3.5 h-3.5" />
                                         </button>
                                     </div>
                                 </div>
