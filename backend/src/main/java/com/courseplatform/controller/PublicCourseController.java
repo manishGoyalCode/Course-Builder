@@ -1,11 +1,10 @@
 package com.courseplatform.controller;
 
 import com.courseplatform.dto.CourseDTO;
-import com.courseplatform.dto.LessonDTO;
-import com.courseplatform.dto.ModuleDTO;
+
 import com.courseplatform.model.Course;
 import com.courseplatform.model.Lesson;
-import com.courseplatform.model.Module;
+
 import com.courseplatform.repository.CourseRepository;
 import com.courseplatform.repository.LessonRepository;
 import org.springframework.http.ResponseEntity;

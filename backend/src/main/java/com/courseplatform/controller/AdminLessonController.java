@@ -2,7 +2,7 @@ package com.courseplatform.controller;
 
 import com.courseplatform.dto.LessonDTO;
 import com.courseplatform.model.Lesson;
-import com.courseplatform.model.Module;
+
 import com.courseplatform.repository.LessonRepository;
 import com.courseplatform.repository.ModuleRepository;
 import org.springframework.http.ResponseEntity;

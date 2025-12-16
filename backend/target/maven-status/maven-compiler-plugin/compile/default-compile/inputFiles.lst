@@ -1,6 +1,5 @@
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/CoursePlatformApplication.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/CorsConfig.java
-/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/DataInitializer.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminCourseController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminLessonController.java
 /Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminModuleController.java

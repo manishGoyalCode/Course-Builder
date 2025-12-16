@@ -1,7 +1,7 @@
 package com.courseplatform.controller;
 
 import com.courseplatform.dto.ModuleDTO;
-import com.courseplatform.model.Course;
+
 import com.courseplatform.model.Module;
 import com.courseplatform.repository.CourseRepository;
 import com.courseplatform.repository.ModuleRepository;

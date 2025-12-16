@@ -5,6 +5,7 @@ import { createCourse, getCourse, updateCourse } from '../../api/admin';
 import type { CourseDetail } from '../../types';
 import { Button } from '../../components/common/Button';
 import { ModuleList } from '../../components/admin/ModuleList';
+import toast from 'react-hot-toast';
 
 export const CourseEditor = () => {
     const { id } = useParams();
@@ -51,12 +52,12 @@ export const CourseEditor = () => {
                 navigate('/admin/courses');
             } else if (id) {
                 await updateCourse(id, formData);
-                // Don't navigate away, just show success or stay
-                alert('Course saved!');
+                toast.success('Course saved successfully!');
                 loadCourse(id); // Reload to get fresh state
             }
         } catch (error) {
             console.error('Failed to save course', error);
+            toast.error('Failed to save course.');
         } finally {
             setLoading(false);
         }
