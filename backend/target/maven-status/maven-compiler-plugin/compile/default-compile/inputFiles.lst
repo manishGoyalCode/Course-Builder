@@ -1,0 +1,17 @@
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/CoursePlatformApplication.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/CorsConfig.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/config/DataInitializer.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminCourseController.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminLessonController.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/AdminModuleController.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/controller/PublicCourseController.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/CourseDTO.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/LessonDTO.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/dto/ModuleDTO.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/model/Course.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/model/Lesson.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/model/LessonType.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/model/Module.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/repository/CourseRepository.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/repository/LessonRepository.java
+/Users/manishgoyal/Desktop/Course-new/backend/src/main/java/com/courseplatform/repository/ModuleRepository.java
